@@ -107,9 +107,6 @@ details .entry,details .pair{margin-top:10px}
 .credit-field input{font-size:19px;padding:0;border:0;background:transparent;text-align:left;font-weight:500;border-radius:0;width:100%}
 .credit-field input:focus{outline:0}
 .credit-field:focus-within{outline:3px solid var(--lime-dark);outline-offset:2px}
-.limits-wrap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.limit-pair .compact-field{margin-top:9px}
-.limit-pair input{background:var(--ash-50)}
 .note{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ash-800);background:var(--ash-50);border:1px solid var(--ash-150);border-radius:11px;padding:11px 13px;margin-top:14px}
 .note strong{font-weight:600;color:var(--ash-950)}
 .note .danger-text{color:var(--danger)}
@@ -302,8 +299,8 @@ details .entry,details .pair{margin-top:10px}
       <details class="sources">
         <summary>Datos y fuentes</summary>
         <ul>
-          <li>Precios, créditos y mensajes incluidos: leadta.app/pricing al 22/12/2026.</li>
-          <li>Gasto fijo inicial de USD 186,67/mes: documento Planes &amp; Costos Leadta.</li>
+          <li>Precios, créditos y límites comerciales: leadta.app/pricing al 22/12/2026.</li>
+          <li>Gastos fijos: Claude USD 20 + VPS USD 10 = USD 30/mes.</li>
           <li>Primer contacto USD 1,50 por 1.000 y comisión 6%: propuesta de costos del 21/12/2026.</li>
           <li>OpenRouter: 1.583 llamadas entre el 14 y el 23/11 por USD 1,7291, promedio USD 1,09 por 1.000.</li>
         </ul>
@@ -314,21 +311,17 @@ details .entry,details .pair{margin-top:10px}
       <div class="factbar reveal" aria-label="Resumen del escenario">
         <div class="fact"><span>Mensajes por lead</span><b id="fMsgs">6,2</b></div>
         <div class="fact"><span>Mejor margen</span><b id="fBest">Starter 85,6%</b></div>
-        <div class="fact"><span>Punto de equilibrio</span><b id="fBreak">15 Starter o 6 Growth</b></div>
+        <div class="fact"><span>Punto de equilibrio</span><b id="fBreak">3 Starter / 1 Growth</b></div>
       </div>
 
       <section class="panel credits-panel reveal" aria-label="Créditos y límites">
         <div class="panel-head">
           <div>
             <h2>Créditos y capacidad</h2>
-            <p>Gmail y WhatsApp comparten el saldo del plan. Leadta no aplica un tope diario en esta simulación.</p>
+            <p>Gmail y WhatsApp comparten el saldo del plan. Sin límite de mensajes: el consumo se mide solo por créditos.</p>
           </div>
         </div>
         <div id="credits" class="pair tight"></div>
-        <div class="limits-wrap">
-          <span class="section-label">Mensajes incluidos por mes <span>editables</span></span>
-          <div id="msgLimits" class="pair tight limit-pair"></div>
-        </div>
         <details>
           <summary>Créditos que consume cada acción</summary>
           <div id="charges" class="charges"></div>
@@ -349,9 +342,9 @@ details .entry,details .pair{margin-top:10px}
         <div id="balance"></div>
       </section>
 
-      <section class="panel reveal" aria-label="Capacidad y mensajes por plan">
+      <section class="panel reveal" aria-label="Capacidad y envíos por plan">
         <div class="panel-head">
-          <div><h2>Capacidad y mensajes</h2><p>Lo que exige cada plan con los supuestos cargados y cuánto entra en la cuota mensual.</p></div>
+          <div><h2>Capacidad y envíos</h2><p>Lo que exige cada plan con los supuestos cargados. Sin tope de mensajes: los envíos se calculan solo como referencia operativa.</p></div>
         </div>
         <div id="volume" class="volume-grid"></div>
       </section>
@@ -368,17 +361,17 @@ const num = n => n.toLocaleString('es-AR',{maximumFractionDigits:3});
 const pct = n => num(Math.round(n * 1000) / 10) + '%';
 const val = id => Math.max(0, +$(id).value || 0);
 const fields = [];
-// Orden del enlace: s,g,cost,first,fee,ip,fixed,rate,follow,reply,before,followcost,replycost,os,og,ns,ng,cs,cg,ci,cf,cr,ms,mg,unit
-const demo = [15,50,7.17,1.5,6,4,186.67,20,4,10,0,1.09,1.09,0,0,0,0,350,1750,2,0,0,300,1500,1];
+// Orden del enlace: s,g,cost,first,fee,ip,fixed,rate,follow,reply,before,followcost,replycost,os,og,ns,ng,cs,cg,ci,cf,cr,unit
+const demo = [15,50,7.17,1.5,6,4,30,20,4,10,0,1.09,1.09,0,0,0,0,350,1750,2,0,0,1];
 const rawHash = location.hash.slice(1);
 const rawParts = rawHash ? rawHash.split(',').map(Number) : [];
 const validParts = arr => arr.length > 0 && arr.every(n => Number.isFinite(n) && n >= 0 && n <= 1e8);
 let shared = false;
 let initial = demo.slice();
 if (validParts(rawParts)) {
-  if (rawParts.length === demo.length) { initial = rawParts.slice(); shared = true; }
-  else if (rawParts.length === 23) { initial = [...rawParts.slice(0,22), demo[22], demo[23], rawParts[22]]; shared = true; }
-  else if (rawParts.length === 19) { const p23 = [...rawParts.slice(0,17), ...demo.slice(17,22), rawParts[17]]; initial = [...p23.slice(0,22), demo[22], demo[23], p23[22]]; shared = true; }
+  if (rawParts.length === demo.length) { initial = rawParts.slice().slice(0,23); shared = true; }
+  else if (rawParts.length === 25) { initial = [...rawParts.slice(0,22), rawParts[24]]; shared = true; }
+  else if (rawParts.length === 19) { initial = [...rawParts.slice(0,17), ...demo.slice(17,22), rawParts[17]]; shared = true; }
 }
 
 function field(group, id, label, opts = {}) {
@@ -417,8 +410,6 @@ field('credits','cg','Growth',{compact:true,max:1e8,step:1});
 field('charges','ci','Contacto con mensaje inicial');
 field('charges','cf','Cada seguimiento');
 field('charges','cr','Cada respuesta IA');
-field('msgLimits','ms','Starter',{compact:true,max:1e8,step:1});
-field('msgLimits','mg','Growth',{compact:true,max:1e8,step:1});
 $('ci').min = 0.01;
 
 let unit = false;
@@ -438,7 +429,7 @@ function reset() {
     $(k).max = k === 'before' ? 4 : $(k).max;
     $(k).value = demo[i];
   });
-  unit = !!demo[24];
+  unit = !!demo[22];
   shared = false;
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   draw();
@@ -482,8 +473,8 @@ function draw() {
   let cards = '', volume = '';
   const palette = ['#202320','#4c514c','#666d66','#808780','#a2a8a0','#303430'];
   const plans = [
-    { id: 's', name: 'Starter', basket: '1 Gmail + 1 WhatsApp', accounts: 1, creditId: 'cs', clientId: 'ns', msgId: 'ms', ip: 0, extraId: 'os' },
-    { id: 'g', name: 'Growth', basket: '5 Gmail + 5 WhatsApp', accounts: 5, creditId: 'cg', clientId: 'ng', msgId: 'mg', ip: val('ip'), extraId: 'og' }
+    { id: 's', name: 'Starter', basket: '1 Gmail + 1 WhatsApp', accounts: 1, creditId: 'cs', clientId: 'ns', ip: 0, extraId: 'os' },
+    { id: 'g', name: 'Growth', basket: '5 Gmail + 5 WhatsApp', accounts: 5, creditId: 'cg', clientId: 'ng', ip: val('ip'), extraId: 'og' }
   ];
   const best = [];
 
@@ -541,18 +532,9 @@ function draw() {
     </article>`;
 
     const messagesNeeded = n * m;
-    const messagesIncluded = val(plan.msgId);
-    const msgPct = messagesIncluded > 0 ? messagesNeeded / messagesIncluded * 100 : null;
-    const msgOver = messagesIncluded > 0 && messagesNeeded > messagesIncluded;
     const creditsUsed = n * debit;
     const creditPct = q > 0 ? creditsUsed / q * 100 : 0;
-    const msgLabel = messagesIncluded > 0 ? `${num(Math.round(messagesNeeded))} de ${num(messagesIncluded)}` : `${num(Math.round(messagesNeeded))} requeridos`;
     const creditLabel = `${num(creditsUsed)} de ${num(q)}`;
-    const msgStatus = messagesIncluded <= 0
-      ? 'Sin límite de mensajes cargado.'
-      : msgOver
-        ? `Excede la cuota por ${num(Math.round(messagesNeeded - messagesIncluded))} mensajes.`
-        : `Dentro de la cuota por ${num(Math.round(messagesIncluded - messagesNeeded))} mensajes.`;
 
     volume += `<div class="volume-col">
       <h3>${plan.name}<span>${plan.accounts} Gmail + ${plan.accounts} WhatsApp</span></h3>
@@ -565,11 +547,6 @@ function draw() {
       <div class="meter">
         <div class="meter-top"><span>Créditos usados</span><b>${creditLabel}</b></div>
         <div class="meter-track"><div class="meter-fill" style="width:${Math.min(100, creditPct)}%"></div></div>
-      </div>
-      <div class="meter">
-        <div class="meter-top"><span>Mensajes incluidos</span><b>${msgLabel}</b></div>
-        <div class="meter-track"><div class="meter-fill ${msgOver ? 'over' : 'within'}" style="width:${msgPct === null ? 0 : Math.min(100, msgPct)}%"></div></div>
-        <div class="meter-status ${msgOver ? 'over' : 'ok'}">${msgStatus}</div>
       </div>
     </div>`;
   }
@@ -646,7 +623,7 @@ $('share').addEventListener('click', async () => {
     $('share').textContent = 'Enlace listo';
   }
 });
-unit = !!initial[24];
+unit = !!initial[22];
 draw();
 </script>
 </body>

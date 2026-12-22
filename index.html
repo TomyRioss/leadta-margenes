@@ -4,193 +4,652 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="description" content="Calculadora de margen por plan de Leadta: precios, créditos, costos de IA, mensajes y punto de equilibrio.">
 <title>Leadta · Márgenes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ash-950:#171918;--ash-900:#202320;--ash-800:#303430;--ash-700:#4c514c;--ash-600:#666d66;
   --ash-500:#808780;--ash-400:#a2a8a0;--ash-300:#c2c7c0;--ash-200:#d8dcd6;--ash-150:#e2e5e0;
-  --ash-100:#eaede8;--ash-50:#f1f3ef;--lime:#c9e94f;--lime-dark:#abc934;--paper:#fafbf8;
-  --ink:#202320;--muted:#676e67;--line:#d9ddd7;
+  --ash-100:#eaede8;--ash-50:#f1f3ef;--lime:#c9e94f;--lime-dark:#abc934;--lime-pale:#eef5d9;
+  --paper:#fafbf8;--ink:#202320;--muted:#676e67;--line:#d9ddd7;--danger:#9c2434;--danger-bg:#fbe9eb;
+  --radius:16px;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--ash-100);color:var(--ink);font:16px/1.42 "Geist","Geist Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header{background:var(--paper);border-bottom:1px solid var(--line)}
-nav,main{max-width:1220px;margin:auto;padding:0 24px}
-nav,.row,.entry{display:flex;align-items:center;justify-content:space-between;gap:12px}
-nav{height:72px}
-nav b{font-size:21px;letter-spacing:-.8px}
-nav b:before{content:"Lt.";display:inline-block;padding:1px 9px;background:var(--lime);color:var(--ash-950);border-radius:9px;margin-right:10px;font-weight:700}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ash-100);color:var(--ink);font:16px/1.45 "Geist","Geist Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}
+::selection{background:var(--lime);color:var(--ash-950)}
+*{scrollbar-color:var(--ash-400) var(--ash-150);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ash-150)}
+::-webkit-scrollbar-thumb{background:var(--ash-400);border-radius:99px;border:2px solid var(--ash-150)}
+::-webkit-scrollbar-thumb:hover{background:var(--ash-600)}
 button,input{font:inherit;color:inherit}
-button{font-size:14px;font-weight:600;border:1px solid var(--line);padding:10px 14px;background:var(--paper);border-radius:9px;cursor:pointer}
-button:hover{filter:brightness(.97)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lime-dark);outline-offset:2px}
-nav button{background:var(--ash-950);border:none;color:var(--lime)}
-nav button:hover{background:var(--ash-800);filter:none}
-main{padding-bottom:50px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px}
-h2{font-size:20px;letter-spacing:-.5px}
-h3{font-size:16px}
-p,small,summary,label{font-size:14px}
-p,small{color:var(--muted)}
-small{display:block}
-.intro{margin:28px 0 20px}
-.layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
-.panel,article{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:21px;min-width:0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.stack{display:grid;gap:16px;min-width:0}
-.entry{margin-top:12px}
-input[type=number]{min-width:0;width:100%;border:1px solid var(--ash-200);background:#fff;padding:9px;border-radius:8px;font-weight:600;font-size:16px}
-.entry input{width:94px;flex-shrink:0;text-align:right}
-input:invalid{border-color:#b42335}
-input[type=range]{width:100%;accent-color:var(--ash-950)}
-summary{cursor:pointer;font-weight:650}
-details{border-top:1px solid var(--ash-150);padding-top:15px;margin-top:17px}
-.choice{display:flex;gap:4px;background:var(--ash-150);padding:4px;border-radius:11px;margin:12px 0}
-.choice button{flex:1;background:transparent;border:none;padding:8px 3px;color:var(--ash-700)}
-.choice button.active{background:var(--paper);color:var(--ash-950);box-shadow:0 1px 5px #1719181a}
-.tag{color:var(--ash-950);background:#e6f0c4;border:1px solid #d8e6ad;border-radius:7px;padding:4px 9px;font-size:13px;font-weight:600}
-.hero{border-radius:12px;padding:16px;margin:15px 0;background:#eaf3d2;color:var(--ash-950);border:1px solid #dbe7b9}
-.negative{background:#fbe9eb;color:#8f1c2d;border-color:#f2c7cd}
-.hero b{font-size:clamp(26px,2.5vw,36px);letter-spacing:-1px}
-.hero span{font-weight:700;font-size:19px}
-.hero small{color:inherit}
-.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:10px 0}
-.line b{white-space:nowrap}
-.total{border-top:1px solid var(--ash-150);padding-top:12px;font-weight:650}
-.bar{display:flex;height:14px;border-radius:6px;overflow:hidden;background:var(--ash-150);margin:12px 0}
-.bar i{display:block}
-.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.note{font-size:14px;background:var(--ash-50);color:var(--ash-700);padding:13px 15px;border-radius:10px;border:1px solid var(--ash-150)}
-.muted{color:var(--muted);font-size:14px}
-.top{margin:16px 0 6px}
-.tight{gap:10px;margin-top:10px}
-.tight input{margin-top:5px}
-.business{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:15px}
-.business b{font-size:22px;letter-spacing:-.6px}
-.loss{color:#9c2434}
-.gain{color:#3e6310}
-.switch{display:flex;gap:7px;align-items:center;margin:12px 0}
-.switch input{width:18px;height:18px;accent-color:var(--ash-950)}
-#link{width:100%;padding:10px}
-#status{color:var(--muted);font-size:14px}
-.result{min-width:0}
-aside p{margin-top:10px}
-output{font-weight:700;color:var(--ash-800)}
-#help{margin:12px 0 0}
-.sources{margin-top:18px;padding-top:14px;border-top:1px solid var(--ash-150);font-size:13px;color:var(--muted)}
-.sources strong{color:var(--ink)}
-[hidden]{display:none!important}
-@media(max-width:1020px){.layout{grid-template-columns:1fr}aside{order:2}.result{order:1}.intro{flex-wrap:wrap}.panel,article{padding:17px}}
-@media(max-width:690px){.pair:not(.tight),.business{grid-template-columns:1fr}nav,main{padding-left:14px;padding-right:14px}nav b{font-size:17px}nav button{padding:9px;font-size:13px}.intro{margin:18px 0}#status{display:none}.hero b{font-size:30px}.business{gap:9px}.business div{display:flex;align-items:center;justify-content:space-between}.row{flex-wrap:wrap}}
+button{appearance:none}
+h1,h2,h3,p,ul,ol{margin:0}
+p{color:var(--muted);font-size:14px}
+small{display:block;color:var(--muted);font-size:13px}
+a{color:inherit}
+.topbar{background:var(--ash-950);color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #2c2f2c}
+.nav{max-width:1400px;margin:auto;padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:650;letter-spacing:-.02em;font-size:19px}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 8px;border-radius:8px;background:var(--lime);color:var(--ash-950);font-weight:700;letter-spacing:-.04em;font-size:15px}
+.brand em{font-style:normal;color:var(--ash-300);font-weight:450;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:10px;min-width:0}
+#status{font-size:12px;color:var(--lime);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ash-300);background:var(--paper);color:var(--ash-900);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;line-height:1.1;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+.btn:hover{background:var(--ash-50);border-color:var(--ash-400)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lime-dark);outline-offset:2px}
+.btn-lime{background:var(--lime);border-color:var(--lime);color:var(--ash-950)}
+.btn-lime:hover{background:var(--lime-dark);border-color:var(--lime-dark)}
+.btn-dark{background:var(--ash-950);border-color:var(--ash-950);color:var(--lime)}
+.btn-dark:hover{background:var(--ash-800);border-color:var(--ash-800)}
+.btn-sm{padding:7px 11px;font-size:12px;border-radius:9px}
+.shell{max-width:1400px;margin:auto;padding:0 28px 56px}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:36px 0 24px}
+h1{font-size:clamp(34px,4.1vw,54px);line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:14ch}
+.lede{margin-top:12px;font-size:14px;color:var(--ash-700);max-width:62ch}
+.masthead-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.workbench{display:grid;grid-template-columns:minmax(300px,330px) minmax(0,1fr);gap:22px;align-items:start}
+.rail{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;padding:20px 20px 18px}
+.rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rail-head h2{font-size:18px;letter-spacing:-.02em;font-weight:650}
+.rail-hint{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:-.01em}
+.rail-section{padding:16px 0 2px;border-top:1px solid var(--line);margin-top:16px}
+.rail-section:first-of-type{border-top:0;margin-top:0;padding-top:14px}
+.rail-section h3,.section-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:var(--ash-600);font-weight:650;margin-bottom:4px}
+.rail-section h3 span{font-family:var(--mono);font-weight:500;letter-spacing:0;color:var(--ash-500);text-transform:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tight{gap:10px}
+.entry,.compact-field,.range-field{display:block;margin-top:11px}
+.entry{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.entry>span{font-size:13px;color:var(--ash-700);line-height:1.25;max-width:190px}
+.compact-field>span{display:block;font-size:12px;color:var(--ash-600);margin-bottom:5px}
+.range-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--ash-700);line-height:1.25}
+output{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ash-900);white-space:nowrap}
+input[type=number]{width:100%;min-width:0;border:1px solid var(--ash-200);background:#fff;padding:9px 10px;border-radius:9px;font-family:var(--mono);font-weight:500;font-size:14px;text-align:right;transition:border-color .15s ease,background .15s ease}
+input[type=number]:hover{border-color:var(--ash-300)}
+input[type=number]:focus{background:#fff;border-color:var(--ash-700)}
+.entry input[type=number]{max-width:112px}
+input[type=range]{width:100%;height:20px;margin:7px 0 0;accent-color:var(--ash-950);cursor:pointer}
+.choice{display:flex;gap:3px;background:var(--ash-150);padding:3px;border-radius:10px;margin:8px 0 2px}
+.choice button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 8px;font-size:12px;font-weight:600;color:var(--ash-700);cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.choice button.active{background:var(--paper);color:var(--ash-950);box-shadow:0 1px 3px #1719181a}
+.help{font-size:12px;line-height:1.45;color:var(--muted);margin-top:10px}
+details{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}
+summary{cursor:pointer;font-size:12px;font-weight:650;letter-spacing:.015em;color:var(--ash-800);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:15px;font-weight:500;color:var(--ash-500);line-height:1}
+details[open]>summary::after{content:"-"}
+details .entry,details .pair{margin-top:10px}
+.rail .sources{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.sources p,.sources li{font-size:11.5px;line-height:1.5;color:var(--muted)}
+.sources ul{margin:9px 0 0 16px;padding:0}
+.sources li+li{margin-top:4px}
+.content{display:grid;gap:18px;min-width:0}
+.factbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.fact{padding:15px 18px 14px;min-width:0}
+.fact+.fact{border-left:1px solid var(--line)}
+.fact span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ash-600);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fact b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(15px,1.7vw,20px);letter-spacing:-.035em;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.panel-head h2{font-size:19px;letter-spacing:-.025em;font-weight:650;line-height:1.15}
+.panel-head p{font-size:13px;margin-top:5px;max-width:68ch}
+.credits-panel .pair{margin-top:14px}
+.credit-field{background:var(--ash-50);border:1px solid var(--ash-150);border-radius:11px;padding:12px 13px 13px}
+.credit-field>span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ash-600);margin-bottom:5px;font-weight:650}
+.credit-field input{font-size:19px;padding:0;border:0;background:transparent;text-align:left;font-weight:500;border-radius:0;width:100%}
+.credit-field input:focus{outline:0}
+.credit-field:focus-within{outline:3px solid var(--lime-dark);outline-offset:2px}
+.limits-wrap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.limit-pair .compact-field{margin-top:9px}
+.limit-pair input{background:var(--ash-50)}
+.note{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ash-800);background:var(--ash-50);border:1px solid var(--ash-150);border-radius:11px;padding:11px 13px;margin-top:14px}
+.note strong{font-weight:600;color:var(--ash-950)}
+.note .danger-text{color:var(--danger)}
+.charges{padding-top:2px}
+.charges .entry{margin-top:9px}
+.charges .entry>span{font-size:12px}
+.charges .entry input{max-width:86px;padding:7px 8px}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.plan{padding:2px 22px 4px;min-width:0}
+.plan:first-child{padding-left:0}
+.plan:last-child{padding-right:0;border-left:1px solid var(--line);padding-left:24px}
+.plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.plan-name{font-size:20px;letter-spacing:-.03em;font-weight:650;line-height:1.1}
+.plan-sub{font-size:11.5px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--mono);font-size:10.5px;font-weight:500;line-height:1;color:var(--ash-900);background:var(--lime-pale);border:1px solid #dbe7b7;border-radius:99px;padding:5px 8px}
+.metric{margin-top:20px}
+.metric-kicker{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ash-600);font-weight:650}
+.metric-main{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+.metric-num{font-family:var(--mono);font-size:clamp(38px,4.7vw,56px);line-height:1;letter-spacing:-.055em;font-weight:500;color:var(--ash-950)}
+.metric-unit{font-family:var(--mono);font-size:13px;color:var(--ash-600)}
+.metric-detail{font-size:13px;color:var(--ash-700);margin-top:10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.metric-detail strong{font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:-.025em;color:var(--ash-950)}
+.metric-detail.loss strong{color:var(--danger)}
+.metric-detail.gain strong{color:var(--ash-950)}
+.share-bar{display:flex;gap:2px;height:16px;margin-top:17px;background:transparent;border-radius:5px;overflow:hidden}
+.share-bar i{display:block;min-width:2px;transition:width .38s cubic-bezier(.2,.8,.2,1),background .2s ease}
+.share-bar .profit-seg{background:var(--lime)}
+.share-bar .loss-seg{background:var(--danger)}
+.legend{margin-top:10px;display:grid;gap:0}
+.legend-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ash-150);font-size:12.5px;color:var(--ash-700)}
+.legend-row:last-child{border-bottom:0}
+.legend-label{display:flex;align-items:center;gap:8px;min-width:0}
+.dot{width:8px;height:8px;border-radius:2px;flex:none}
+.legend-row b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--ash-900);white-space:nowrap}
+.legend-row.total{border-top:1px solid var(--line);border-bottom:0;margin-top:4px;padding-top:10px;color:var(--ash-950);font-weight:600}
+.legend-row.total b{font-weight:600}
+.legend-row.margin-row{border-bottom:0;padding-top:8px;color:var(--ash-950);font-weight:600}
+.legend-row.margin-row b{font-weight:600}
+.plan-foot{font-size:11.5px;color:var(--muted);margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan-foot b{font-family:var(--mono);font-weight:500;color:var(--ash-700)}
+.plan.is-loss .metric-num{color:var(--danger)}
+.business{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 16px}
+.business-item{border-top:1px solid var(--line);padding-top:12px}
+.business-item span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ash-600);font-weight:650}
+.business-item b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(18px,2vw,25px);letter-spacing:-.04em;margin-top:4px}
+.business-item b.gain{color:var(--ash-950)}
+.business-item b.loss{color:var(--danger)}
+.result-lines{display:grid;gap:0}
+.result-line{display:flex;justify-content:space-between;gap:14px;font-size:13px;padding:10px 0;border-top:1px solid var(--ash-150)}
+.result-line b{font-family:var(--mono);font-weight:500;white-space:nowrap}
+.result-line.strong{font-weight:600;color:var(--ash-950);border-top-color:var(--line);padding-top:12px}
+.empty-box{margin-top:16px;background:var(--ash-50);border:1px solid var(--ash-150);border-radius:12px;padding:16px 16px 15px}
+.empty-box h3{font-size:14px;font-weight:650;letter-spacing:-.01em}
+.empty-box p{margin-top:4px;font-size:12.5px;line-height:1.5}
+.breakeven{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.breakeven span{font-family:var(--mono);font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--ash-800)}
+.breakeven span b{font-weight:600;color:var(--ash-950)}
+.partial{margin-top:12px;font-size:12px;color:var(--danger);background:var(--danger-bg);border-radius:9px;padding:9px 11px;line-height:1.45}
+.volume-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.volume-col{padding-right:22px;min-width:0}
+.volume-col+.volume-col{border-left:1px solid var(--line);padding-left:24px;padding-right:0}
+.volume-col h3{font-size:15px;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+.volume-col h3 span{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;color:var(--ash-600);margin-top:3px}
+.volume-list{margin-top:13px}
+.volume-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ash-150);font-size:12.5px;color:var(--ash-700)}
+.volume-row b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ash-900);white-space:nowrap}
+.volume-row.strong{font-weight:600;color:var(--ash-950)}
+.volume-row.strong b{font-weight:600}
+.meter{margin-top:14px}
+.meter-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:11.5px;color:var(--muted)}
+.meter-top b{font-family:var(--mono);font-weight:500;color:var(--ash-900);font-size:11.5px;white-space:nowrap}
+.meter-track{height:7px;background:var(--ash-150);border-radius:99px;overflow:hidden;margin-top:6px}
+.meter-fill{height:100%;border-radius:99px;background:var(--ash-900);transition:width .38s cubic-bezier(.2,.8,.2,1),background .2s ease}
+.meter-fill.over{background:var(--danger)}
+.meter-fill.within{background:var(--ash-900)}
+.meter-status{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4}
+.meter-status.over{color:var(--danger)}
+.meter-status.ok{color:var(--ash-700)}
+.footer-note{font-size:12px;line-height:1.55;color:var(--muted);padding:2px 2px 0}
+.footer-note strong{color:var(--ash-700);font-weight:600}
+.reveal{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.reveal:nth-child(2){animation-delay:.05s}
+.reveal:nth-child(3){animation-delay:.1s}
+.reveal:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.nav,.shell{padding-left:20px;padding-right:20px}.workbench{grid-template-columns:minmax(280px,310px) minmax(0,1fr);gap:18px}.plan{padding-left:18px;padding-right:18px}.plan:last-child{padding-left:20px}.panel{padding:19px}.volume-col{padding-right:18px}.volume-col+.volume-col{padding-left:20px}}
+@media(max-width:900px){
+  .workbench{grid-template-columns:1fr}
+  .rail{position:static;max-height:none;order:2}
+  .content{order:1}
+  .masthead{align-items:flex-start}
+  .masthead-actions{justify-content:flex-start}
+}
+@media(max-width:680px){
+  .nav,.shell{padding-left:14px;padding-right:14px}
+  .nav{height:58px}.brand{font-size:17px}.brand em{display:none}.btn{padding:8px 11px;font-size:12px}#status{display:none}
+  .masthead{padding:26px 0 18px;flex-direction:column;gap:16px}
+  h1{font-size:36px}
+  .panel{padding:17px;border-radius:14px}
+  .factbar{grid-template-columns:1fr;border-radius:14px}
+  .fact+.fact{border-left:0;border-top:1px solid var(--line)}
+  .fact{padding:12px 15px}
+  .fact b{font-size:16px}
+  .plan-grid,.volume-grid{grid-template-columns:1fr}
+  .plan{padding:0}
+  .plan:first-child{padding:0 0 20px}
+  .plan:last-child{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+  .volume-col{padding:0 0 18px}
+  .volume-col+.volume-col{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+  .business{grid-template-columns:1fr;gap:0}
+  .business-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0}
+  .business-item span{font-size:10px}
+  .business-item b{font-size:18px;margin-top:0}
+  .pair{gap:10px}
+  .entry>span{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .topbar,.masthead-actions,.rail,.factbar,.reveal{animation:none!important}
+  body{background:#fff}
+  .workbench{display:block}
+  .shell{padding:0}
+  .panel{break-inside:avoid;margin-bottom:12px;box-shadow:none}
+}
 </style>
 </head>
 <body>
-<header><nav><b>Leadta</b><span id="status" role="status"></span><button id="share">Copiar escenario</button></nav></header>
-<main>
-<input hidden id="link" readonly aria-label="Enlace del escenario">
-<div class="row intro">
-  <div><h1>Margen por plan</h1><p id="caption"></p></div>
-  <div class="row"><button id="edit">Editar supuestos</button><button id="reset">Restablecer valores</button></div>
-</div>
-<div class="layout">
-  <aside class="panel" id="settings">
-    <h2>Supuestos del cálculo</h2>
-    <h3 class="top">Precio mensual en USD</h3><div id="price" class="pair tight"></div>
-    <h3 class="top">Costo por contacto</h3>
-    <div class="choice"><button id="flat">Conjunto</button><button id="unit">Por etapa</button></div>
-    <div id="bundle"></div><div id="stages" hidden></div><p id="help"></p><div id="extras"></div>
-    <details open><summary>Actividad comercial</summary><div id="activity"></div><p>Un seguimiento cada 7 días. La secuencia termina cuando el prospecto responde o pide la baja.</p></details>
-    <details><summary>Más costos por cliente al mes</summary><div id="other"></div><p>Agregá acá Leadtita, soporte o cargos de canal que todavía no estén incluidos.</p></details>
-    <details open><summary>Clientes y gastos del negocio</summary><div id="company"></div></details>
-    <p class="sources"><strong>Datos cargados:</strong> precios y créditos publicados en leadta.app/pricing al 22/12/2026; gasto fijo inicial de Planes &amp; Costos Leadta; costo de IA con OpenRouter del 14 al 23/11; primer contacto y comisión de la propuesta de costos. Todo es editable.</p>
-  </aside>
-  <div class="stack result">
-    <div class="panel">
-      <h2>Créditos mensuales por cliente</h2>
-      <p>Gmail y WhatsApp comparten el saldo del plan. Leadta no aplica un tope diario en esta simulación.</p>
-      <div id="credits" class="pair tight"></div>
-      <details><summary>Créditos que consume cada acción</summary><div id="charges"></div><p>El valor cero incluye la acción sin descontar créditos adicionales. El costo operativo se calcula por separado.</p></details>
-      <p id="mode" class="note top"></p>
+<header class="topbar">
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="./" aria-label="Leadta Márgenes, inicio"><span class="brand-mark">Lt.</span><span>Leadta <em>Márgenes</em></span></a>
+    <div class="nav-right">
+      <span id="status" role="status" aria-live="polite"></span>
+      <button class="btn btn-lime" id="share" type="button">Copiar escenario</button>
     </div>
-    <div class="pair" id="cards" aria-live="polite"></div>
-    <section class="panel">
-      <div class="row"><h2>Resultado mensual del negocio</h2><span id="clients" class="tag"></span></div>
-      <div id="balance"></div>
-    </section>
-    <section class="panel">
-      <h2>¿Cuántos mensajes requiere cada plan?</h2>
-      <div id="volume"></div>
-      <p>Proyección a 30 días con campañas en marcha. Los límites propios de los proveedores siguen vigentes. WhatsApp requiere autorización del destinatario.</p>
-    </section>
-    <p>Los márgenes son estimaciones antes de impuestos. Los costos que no cargues quedan fuera del cálculo. El enlace copiado incluye los valores del escenario. Compartilo solo con quien deba verlos.</p>
+  </nav>
+</header>
+<main class="shell">
+  <section class="masthead">
+    <div>
+      <h1>Margen por plan</h1>
+      <p class="lede" id="caption">Datos cargados · USD por cliente al mes</p>
+    </div>
+    <div class="masthead-actions">
+      <button class="btn" id="edit" type="button">Editar supuestos</button>
+      <button class="btn" id="reset" type="button">Restablecer datos</button>
+    </div>
+  </section>
+
+  <input hidden id="link" readonly aria-label="Enlace del escenario">
+
+  <div class="workbench">
+    <aside class="rail" id="settings" aria-label="Supuestos del cálculo">
+      <div class="rail-head"><h2>Supuestos</h2><span class="rail-hint">editables</span></div>
+
+      <section class="rail-section">
+        <h3>Precio mensual <span>USD</span></h3>
+        <div id="price" class="pair tight"></div>
+      </section>
+
+      <section class="rail-section">
+        <h3>Costo por contacto</h3>
+        <div class="choice" role="group" aria-label="Modo de costo por contacto">
+          <button id="flat" type="button" aria-pressed="false">Conjunto</button>
+          <button id="unit" type="button" aria-pressed="false">Por etapa</button>
+        </div>
+        <div id="bundle"></div>
+        <div id="stages" hidden></div>
+        <p id="help" class="help"></p>
+      </section>
+
+      <section class="rail-section">
+        <h3>Cobro y extras</h3>
+        <div id="extras"></div>
+      </section>
+
+      <details open>
+        <summary>Actividad comercial</summary>
+        <div id="activity"></div>
+        <p class="help">Un seguimiento cada 7 días. La secuencia termina cuando el prospecto responde o pide la baja.</p>
+      </details>
+
+      <details>
+        <summary>Costos adicionales por cliente</summary>
+        <div id="other"></div>
+        <p class="help">Leadtita, soporte o cargos de canal que todavía no estén incluidos en el costo por etapa.</p>
+      </details>
+
+      <details open>
+        <summary>Clientes y gastos del negocio</summary>
+        <div id="company"></div>
+      </details>
+
+      <details class="sources">
+        <summary>Datos y fuentes</summary>
+        <ul>
+          <li>Precios, créditos y mensajes incluidos: leadta.app/pricing al 22/12/2026.</li>
+          <li>Gasto fijo inicial de USD 186,67/mes: documento Planes &amp; Costos Leadta.</li>
+          <li>Primer contacto USD 1,50 por 1.000 y comisión 6%: propuesta de costos del 21/12/2026.</li>
+          <li>OpenRouter: 1.583 llamadas entre el 14 y el 23/11 por USD 1,7291, promedio USD 1,09 por 1.000.</li>
+        </ul>
+      </details>
+    </aside>
+
+    <div class="content">
+      <div class="factbar reveal" aria-label="Resumen del escenario">
+        <div class="fact"><span>Mensajes por prospecto</span><b id="fMsgs">6,2</b></div>
+        <div class="fact"><span>Mejor margen</span><b id="fBest">Starter 85,6%</b></div>
+        <div class="fact"><span>Punto de equilibrio</span><b id="fBreak">15 Starter o 6 Growth</b></div>
+      </div>
+
+      <section class="panel credits-panel reveal" aria-label="Créditos y límites">
+        <div class="panel-head">
+          <div>
+            <h2>Créditos y capacidad</h2>
+            <p>Gmail y WhatsApp comparten el saldo del plan. Leadta no aplica un tope diario en esta simulación.</p>
+          </div>
+        </div>
+        <div id="credits" class="pair tight"></div>
+        <div class="limits-wrap">
+          <span class="section-label">Mensajes incluidos por mes <span>editables</span></span>
+          <div id="msgLimits" class="pair tight limit-pair"></div>
+        </div>
+        <details>
+          <summary>Créditos que consume cada acción</summary>
+          <div id="charges" class="charges"></div>
+          <p class="help">El valor cero incluye la acción sin descontar créditos adicionales. El costo operativo se calcula por separado.</p>
+        </details>
+        <p id="mode" class="note"></p>
+      </section>
+
+      <section class="panel reveal" aria-label="Márgenes por plan">
+        <div id="cards" class="plan-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="panel reveal" aria-label="Resultado mensual del negocio">
+        <div class="panel-head">
+          <div><h2>Resultado mensual del negocio</h2><p>Con clientes activos, después de costos variables y gastos fijos.</p></div>
+          <span id="clients" class="tag"></span>
+        </div>
+        <div id="balance"></div>
+      </section>
+
+      <section class="panel reveal" aria-label="Capacidad y mensajes por plan">
+        <div class="panel-head">
+          <div><h2>Capacidad y mensajes</h2><p>Lo que exige cada plan con los supuestos cargados y cuánto entra en la cuota mensual.</p></div>
+        </div>
+        <div id="volume" class="volume-grid"></div>
+      </section>
+
+      <p class="footer-note"><strong>Estimaciones antes de impuestos.</strong> Los costos que no cargues quedan fuera del cálculo. El enlace copiado incluye todos los valores del escenario. Compartilo solo con quien deba verlos.</p>
+    </div>
   </div>
-</div>
 </main>
+
 <script>
-const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'USD',currencyDisplay:'narrowSymbol',minimumFractionDigits:2}).format(n),num=n=>n.toLocaleString('es-AR',{maximumFractionDigits:3}),pct=n=>num(Math.round(n*1000)/10)+'%',val=id=>Math.max(0,+$(id).value||0);
-const fields=[];
-// Orden: s,g,cost,first,fee,ip,fixed,rate,follow,reply,before,followcost,replycost,os,og,ns,ng,cs,cg,ci,cf,cr,unit
-const demo=[15,50,7.17,1.5,6,4,186.67,20,4,10,0,1.09,1.09,0,0,0,0,350,1750,2,0,0,1];
-const parts=location.hash.slice(1).split(',').map(Number),shared=(parts.length===demo.length||parts.length===19)&&parts.every(n=>Number.isFinite(n)&&n>=0&&n<=1e8);
-const base=shared?(parts.length===19?[...parts.slice(0,17),...demo.slice(17,22),parts[17]]:parts):demo;
-function field(group,id,label,compact=false,max=1e8,step='any',range=false){
-  let i=fields.push(id)-1;
-  $(group).insertAdjacentHTML('beforeend','<label class="'+(compact?'':'entry')+'" for="'+id+'">'+label+(range?'<output id="o'+id+'"></output>':'')+(range?'</label>':'')+'<input type="'+(range?'range':'number')+'" id="'+id+'" min="0" max="'+max+'" step="'+step+'" value="'+base[i]+'">'+(range?'':'</label>'));
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('es-AR',{style:'currency',currency:'USD',currencyDisplay:'narrowSymbol',minimumFractionDigits:2}).format(n);
+const num = n => n.toLocaleString('es-AR',{maximumFractionDigits:3});
+const pct = n => num(Math.round(n * 1000) / 10) + '%';
+const val = id => Math.max(0, +$(id).value || 0);
+const fields = [];
+// Orden del enlace: s,g,cost,first,fee,ip,fixed,rate,follow,reply,before,followcost,replycost,os,og,ns,ng,cs,cg,ci,cf,cr,ms,mg,unit
+const demo = [15,50,7.17,1.5,6,4,186.67,20,4,10,0,1.09,1.09,0,0,0,0,350,1750,2,0,0,300,1500,1];
+const rawHash = location.hash.slice(1);
+const rawParts = rawHash ? rawHash.split(',').map(Number) : [];
+const validParts = arr => arr.length > 0 && arr.every(n => Number.isFinite(n) && n >= 0 && n <= 1e8);
+let shared = false;
+let initial = demo.slice();
+if (validParts(rawParts)) {
+  if (rawParts.length === demo.length) { initial = rawParts.slice(); shared = true; }
+  else if (rawParts.length === 23) { initial = [...rawParts.slice(0,22), demo[22], demo[23], rawParts[22]]; shared = true; }
+  else if (rawParts.length === 19) { const p23 = [...rawParts.slice(0,17), ...demo.slice(17,22), rawParts[17]]; initial = [...p23.slice(0,22), demo[22], demo[23], p23[22]]; shared = true; }
 }
-field('price','s','Starter',true);field('price','g','Growth',true);
+
+function field(group, id, label, opts = {}) {
+  const { compact = false, max = 1e8, step = 'any', range = false } = opts;
+  fields.push(id);
+  const i = fields.length - 1;
+  if (range) {
+    $(group).insertAdjacentHTML('beforeend', `<label class="range-field" for="${id}"><span class="range-head"><span>${label}</span><output id="o${id}"></output></span><input type="range" id="${id}" min="0" max="${max}" step="${step}" value="${initial[i]}"></label>`);
+  } else if (compact) {
+    const cls = id === 'cs' || id === 'cg' ? 'compact-field credit-field' : 'compact-field';
+    $(group).insertAdjacentHTML('beforeend', `<label class="${cls}" for="${id}"><span>${label}</span><input type="number" id="${id}" min="0" max="${max}" step="${step}" value="${initial[i]}"></label>`);
+  } else {
+    $(group).insertAdjacentHTML('beforeend', `<label class="entry" for="${id}"><span>${label}</span><input type="number" id="${id}" min="0" max="${max}" step="${step}" value="${initial[i]}"></label>`);
+  }
+}
+
+field('price','s','Starter',{compact:true});
+field('price','g','Growth',{compact:true});
 field('bundle','cost','USD por 1.000 contactos');
 field('stages','first','USD por 1.000 iniciales');
-field('extras','fee','Comisión de cobro (%)',false,100);
+field('extras','fee','Comisión de cobro (%)',{max:100});
 field('extras','ip','IP de Growth (USD)');
 field('company','fixed','Gastos fijos (USD)');
-field('activity','rate','Prospectos que responden',false,100,1,true);
-field('activity','follow','Seguimientos máximos',false,4,1,true);
-field('activity','reply','Respuestas de IA por charla',false,30,1,true);
-field('activity','before','Seguimientos previos a la respuesta (promedio)',false,4,.5,true);
-field('stages','followcost','USD por 1.000 seguimientos');field('stages','replycost','USD por 1.000 respuestas IA');
-field('other','os','Starter (USD)');field('other','og','Growth (USD)');
-field('company','ns','Clientes Starter',false,1000000,1);field('company','ng','Clientes Growth',false,1000000,1);
-field('credits','cs','Starter',true,1e8,1);field('credits','cg','Growth',true,1e8,1);
-field('charges','ci','Contacto con mensaje inicial');field('charges','cf','Cada seguimiento');field('charges','cr','Cada respuesta IA');
-$('ci').min=0.01;
-let unit;
-function reset(){fields.forEach((k,i)=>{$(k).max=k==='before'?4:$(k).max;$(k).value=base[i]});unit=!!base[22];draw()}
-function line(k,v,c=''){return '<div class="line '+c+'"><span>'+k+'</span><b>'+v+'</b></div>'}
-function draw(){
-  $('before').max=val('follow');for(let k of ['rate','follow','reply','before'])$('o'+k).textContent=num(val(k))+(k==='rate'?'%':'');
-  for(let [id,active] of [['flat',!unit],['unit',unit]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',active)}
-  $('bundle').hidden=unit;$('stages').hidden=!unit;
-  $('caption').textContent=(shared?'Escenario compartido':'Datos cargados')+' · USD por cliente al mes';
-  $('link').hidden=true;$('status').textContent='';$('share').textContent='Copiar escenario';
-  const r=val('rate')/100,f=val('follow')*(1-r)+r*val('before'),a=val('reply')*r,m=1+f+a,fee=val('fee')/100;
-  const incomplete=unit&&((f>0&&!val('followcost'))||(a>0&&!val('replycost')));
-  $('help').textContent=unit?'El inicial incluye extracción, análisis y envío. Un costo en cero queda fuera del cálculo.':'Incluye el primer mensaje, seguimientos y respuestas. Es un presupuesto fijo por contacto. El costo por contacto se mantiene aunque cambie la cantidad de mensajes.';
-  const debit=val('ci')+f*val('cf')+a*val('cr');
-  if(val('ci')<0.01){$('mode').textContent='Ingresá al menos 0,01 créditos por contacto inicial.';for(let k of ['cards','balance','volume','clients'])$(k).textContent='';return}
-  $('mode').innerHTML='Cada prospecto consume en promedio <b>'+num(debit)+' créditos</b> y genera <b>'+num(m)+' mensajes</b>.'+(incomplete?'<br><strong class="loss">Cálculo parcial. Hay etapas activas con costo cero.</strong>':'');
-  let sales=0,contribution=0,count=0,cards='',volume='';
-  for(let [id,name,accounts] of [['s','Starter',1],['g','Growth',5]]){
-    let q=val('c'+id),n=Math.floor(q/debit+1e-8),price=val(id),ip=id==='g'?val('ip'):0,extra=val('o'+id),customers=Math.floor(val('n'+id));
-    let costs=unit?[['Primer contacto',n*val('first')/1000],['Seguimientos',n*f*val('followcost')/1000],['Respuestas IA',n*a*val('replycost')/1000]]:[['Prospección y mensajes',n*val('cost')/1000]];
-    costs.push(['Comisión de cobro',price*fee]);if(id==='g')costs.push(['IP residencial',ip]);if(extra)costs.push(['Otros costos',extra]);
-    let total=costs.reduce((s,c)=>s+c[1],0),profit=price-total,negative=profit<0,colors=['#202320','#666d66','#808780','#abc934','#c9e94f','#4c514c'];
-    sales+=price*customers;contribution+=profit*customers;count+=customers;
-    cards+='<article><div class="row"><h2>'+name+'</h2><span class="tag">'+num(n)+' prospectos</span></div><div class="hero '+(negative?'negative':'')+'"><small>'+(negative?'Perdés por cliente':'Te queda por cliente')+'</small><div class="row"><b>'+money(profit)+'</b><span>'+(price?pct(profit/price):'—')+'</span></div><small>Antes de gastos fijos'+(incomplete?' · Parcial':'')+'</small></div>'+line('Precio del plan',money(price))+line('Costo por cliente',money(total),'total')+'<div class="bar">'+costs.map((c,i)=>'<i style="width:'+(total?c[1]*100/total:0)+'%;background:'+colors[i]+'"></i>').join('')+'</div>'+costs.map(([k,v],i)=>line('<i class="key" style="background:'+colors[i]+'"></i>'+k,money(v))).join('')+line('Precio para cubrir costos',fee<1?money(Math.ceil(((total-price*fee)/(1-fee))*100-1e-7)/100):'—','total')+'<small>Sin repartir los gastos fijos del negocio.</small></article>';
-    volume+='<div class="top"><h3>'+name+' · '+accounts+' Gmail + '+accounts+' WhatsApp</h3>'+line('Prospectos nuevos',num(n))+line('Seguimientos',num(Math.round(n*f)))+line('Respuestas IA',num(Math.round(n*a)))+line('Envíos necesarios al mes',num(Math.round(n*m)),'total')+'<div class="bar"><i style="background:#202320;width:'+100/m+'%"></i><i style="background:#808780;width:'+100*f/m+'%"></i><i style="background:#abc934;width:'+100*a/m+'%"></i></div>'+line('Créditos utilizados',num(n*debit)+' de '+num(q))+'</div>'
-  }
-  $('cards').innerHTML=cards;$('volume').innerHTML=volume;$('clients').textContent=num(count)+' clientes';
-  let result=contribution-val('fixed');
-  $('balance').innerHTML='<div class="business"><div><small>Facturación</small><b>'+money(sales)+'</b></div><div><small>Costos totales</small><b>'+money(sales-result)+'</b></div><div><small>Resultado estimado</small><b class="'+(result<0?'loss':'gain')+'">'+money(result)+'</b></div></div>'+line('Costos de atender clientes',money(sales-contribution))+line('Gastos fijos',money(val('fixed')))+line('Margen después de gastos fijos',sales?pct(result/sales):'—','total')+(!count?'<p class="note">Ingresá la cantidad de clientes de cada plan en «Clientes y gastos del negocio». Con cero clientes solo se descuentan los gastos fijos.</p>':'')+(incomplete?'<p class="loss">Estimación parcial por costos sin cargar.</p>':'')
+field('activity','rate','Prospectos que responden',{max:100,step:1,range:true});
+field('activity','follow','Seguimientos máximos',{max:4,step:1,range:true});
+field('activity','reply','Respuestas de IA por charla',{max:30,step:1,range:true});
+field('activity','before','Seguimientos previos a la respuesta (promedio)',{max:4,step:.5,range:true});
+field('stages','followcost','USD por 1.000 seguimientos');
+field('stages','replycost','USD por 1.000 respuestas IA');
+field('other','os','Starter (USD)');
+field('other','og','Growth (USD)');
+field('company','ns','Clientes Starter',{max:1000000,step:1});
+field('company','ng','Clientes Growth',{max:1000000,step:1});
+field('credits','cs','Starter',{compact:true,max:1e8,step:1});
+field('credits','cg','Growth',{compact:true,max:1e8,step:1});
+field('charges','ci','Contacto con mensaje inicial');
+field('charges','cf','Cada seguimiento');
+field('charges','cr','Cada respuesta IA');
+field('msgLimits','ms','Starter',{compact:true,max:1e8,step:1});
+field('msgLimits','mg','Growth',{compact:true,max:1e8,step:1});
+$('ci').min = 0.01;
+
+let unit = false;
+let statusTimer = null;
+function setStatus(text) {
+  $('status').textContent = text || '';
+  if (statusTimer) clearTimeout(statusTimer);
+  if (text) statusTimer = setTimeout(() => { $('status').textContent = ''; }, 3500);
 }
-$('edit').onclick=()=>{$('settings').scrollIntoView({block:'start'});$('s').focus({preventScroll:true})};
-$('reset').onclick=reset;
-for(let id of fields)$(id).oninput=()=>{let el=$(id);if(+el.value>+el.max)el.value=el.max;if(+el.value<0)el.value=0;draw()};
-$('unit').onclick=()=>{unit=true;draw()};$('flat').onclick=()=>{unit=false;draw()};
-$('share').onclick=async()=>{let url=location.href.split('#')[0]+'#'+[...fields.map(val),+unit].join(',');try{await navigator.clipboard.writeText(url);$('share').textContent='Enlace copiado'}catch{$('link').hidden=false;$('link').value=url;$('link').select()}};
+
+function line(label, value, cls = '') {
+  return `<div class="result-line ${cls}"><span>${label}</span><b>${value}</b></div>`;
+}
+
+function reset() {
+  fields.forEach((k, i) => {
+    $(k).max = k === 'before' ? 4 : $(k).max;
+    $(k).value = demo[i];
+  });
+  unit = !!demo[24];
+  shared = false;
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  draw();
+  setStatus('Datos iniciales restablecidos');
+}
+
+function draw() {
+  $('before').max = val('follow');
+  for (const k of ['rate','follow','reply','before']) $('o' + k).textContent = num(val(k)) + (k === 'rate' ? '%' : '');
+  for (const [id, active] of [['flat', !unit], ['unit', unit]]) {
+    $(id).classList.toggle('active', active);
+    $(id).setAttribute('aria-pressed', active);
+  }
+  $('bundle').hidden = unit;
+  $('stages').hidden = !unit;
+  $('caption').textContent = (shared ? 'Escenario compartido' : 'Datos cargados') + ' · USD por cliente al mes';
+  $('link').hidden = true;
+
+  const r = val('rate') / 100;
+  const f = val('follow') * (1 - r) + r * val('before');
+  const a = val('reply') * r;
+  const m = 1 + f + a;
+  const fee = val('fee') / 100;
+  const incomplete = unit && ((f > 0 && !val('followcost')) || (a > 0 && !val('replycost')));
+  $('help').textContent = unit
+    ? 'El inicial incluye extracción, análisis y envío. Un costo en cero queda fuera del cálculo.'
+    : 'Incluye el primer mensaje, seguimientos y respuestas. Es un presupuesto fijo por contacto. El costo por contacto se mantiene aunque cambie la cantidad de mensajes.';
+  const debit = val('ci') + f * val('cf') + a * val('cr');
+
+  if (val('ci') < 0.01) {
+    $('mode').textContent = 'Ingresá al menos 0,01 créditos por contacto inicial.';
+    for (const k of ['cards','balance','volume','clients']) $(k).textContent = '';
+    $('fMsgs').textContent = 'n/d'; $('fBest').textContent = 'n/d'; $('fBreak').textContent = 'n/d';
+    return;
+  }
+
+  $('mode').innerHTML = `Cada prospecto consume en promedio <strong>${num(debit)} créditos</strong> y genera <strong>${num(m)} mensajes</strong>.` + (incomplete ? '<br><span class="danger-text">Cálculo parcial. Hay etapas activas con costo cero.</span>' : '');
+  $('fMsgs').textContent = num(m);
+
+  let sales = 0, contribution = 0, count = 0;
+  let cards = '', volume = '';
+  const palette = ['#202320','#4c514c','#666d66','#808780','#a2a8a0','#303430'];
+  const plans = [
+    { id: 's', name: 'Starter', basket: '1 Gmail + 1 WhatsApp', accounts: 1, creditId: 'cs', clientId: 'ns', msgId: 'ms', ip: 0, extraId: 'os' },
+    { id: 'g', name: 'Growth', basket: '5 Gmail + 5 WhatsApp', accounts: 5, creditId: 'cg', clientId: 'ng', msgId: 'mg', ip: val('ip'), extraId: 'og' }
+  ];
+  const best = [];
+
+  for (const plan of plans) {
+    const q = val(plan.creditId);
+    const n = Math.floor(q / debit + 1e-8);
+    const price = val(plan.id);
+    const extra = val(plan.extraId);
+    const customers = Math.floor(val(plan.clientId));
+    let costs = unit
+      ? [['Primer contacto', n * val('first') / 1000], ['Seguimientos', n * f * val('followcost') / 1000], ['Respuestas IA', n * a * val('replycost') / 1000]]
+      : [['Prospección y mensajes', n * val('cost') / 1000]];
+    costs.push(['Comisión de cobro', price * fee]);
+    if (plan.id === 'g') costs.push(['IP residencial', plan.ip]);
+    if (extra) costs.push(['Otros costos', extra]);
+    costs = costs.filter(c => c[1] > 0 || c[0] === 'Comisión de cobro');
+    const total = costs.reduce((s, c) => s + c[1], 0);
+    const profit = price - total;
+    const margin = price ? profit / price : 0;
+    const negative = profit < 0;
+    sales += price * customers;
+    contribution += profit * customers;
+    count += customers;
+    if (price > 0 && profit > 0) best.push({ name: plan.name, margin, profit });
+
+    const maxBar = Math.max(price, total, 0.0001);
+    let bar = '';
+    let cursor = 0;
+    costs.forEach((c, i) => {
+      const w = c[1] / maxBar * 100;
+      if (w > 0.05) bar += `<i style="width:${w}%;background:${palette[i % palette.length]}" title="${c[0]}"></i>`;
+      cursor += w;
+    });
+    if (!negative && price > 0) {
+      const w = Math.max(0, 100 - cursor);
+      if (w > 0.05) bar += `<i class="profit-seg" style="width:${w}%" title="Margen"></i>`;
+    } else if (negative && cursor < 100) {
+      bar += `<i class="loss-seg" style="width:${100 - cursor}%"></i>`;
+    }
+
+    const legend = costs.map((c, i) => `<div class="legend-row"><span class="legend-label"><i class="dot" style="background:${palette[i % palette.length]}"></i>${c[0]}</span><b>${money(c[1])}</b></div>`).join('')
+      + `<div class="legend-row ${negative ? '' : 'margin-row'}"><span class="legend-label"><i class="dot" style="background:${negative ? '#9c2434' : '#c9e94f'}"></i>${negative ? 'Pérdida por cliente' : 'Margen por cliente'}</span><b class="${negative ? 'loss' : ''}">${money(profit)}</b></div>`;
+
+    const priceToCover = fee < 1 ? Math.ceil(((total - price * fee) / (1 - fee)) * 100 - 1e-7) / 100 : null;
+    cards += `<article class="plan ${negative ? 'is-loss' : ''}">
+      <div class="plan-head"><div><h2 class="plan-name">${plan.name}</h2><div class="plan-sub">${num(n)} prospectos / mes</div></div><span class="tag">${price ? money(price) + ' / mes' : 'Sin precio'}</span></div>
+      <div class="metric">
+        <div class="metric-kicker">Margen antes de fijos</div>
+        <div class="metric-main"><span class="metric-num">${price ? pct(margin) : 'n/d'}</span><span class="metric-unit">${price ? 'del precio' : ''}</span></div>
+        <div class="metric-detail ${negative ? 'loss' : 'gain'}"><strong>${negative ? '-' : ''}${money(Math.abs(profit))}</strong><span>${negative ? 'se pierde por cliente' : 'quedan por cliente'}</span></div>
+      </div>
+      <div class="share-bar" aria-hidden="true">${bar}</div>
+      <div class="legend">${legend}<div class="legend-row total"><span class="legend-label">Costo total</span><b>${money(total)}</b></div></div>
+      <div class="plan-foot"><span>Precio para cubrir costos</span><b>${priceToCover === null ? 'n/d' : money(priceToCover)}</b></div>
+    </article>`;
+
+    const messagesNeeded = n * m;
+    const messagesIncluded = val(plan.msgId);
+    const msgPct = messagesIncluded > 0 ? messagesNeeded / messagesIncluded * 100 : null;
+    const msgOver = messagesIncluded > 0 && messagesNeeded > messagesIncluded;
+    const creditsUsed = n * debit;
+    const creditPct = q > 0 ? creditsUsed / q * 100 : 0;
+    const msgLabel = messagesIncluded > 0 ? `${num(Math.round(messagesNeeded))} de ${num(messagesIncluded)}` : `${num(Math.round(messagesNeeded))} requeridos`;
+    const creditLabel = `${num(creditsUsed)} de ${num(q)}`;
+    const msgStatus = messagesIncluded <= 0
+      ? 'Sin límite de mensajes cargado.'
+      : msgOver
+        ? `Excede la cuota por ${num(Math.round(messagesNeeded - messagesIncluded))} mensajes.`
+        : `Dentro de la cuota por ${num(Math.round(messagesIncluded - messagesNeeded))} mensajes.`;
+
+    volume += `<div class="volume-col">
+      <h3>${plan.name}<span>${plan.accounts} Gmail + ${plan.accounts} WhatsApp</span></h3>
+      <div class="volume-list">
+        <div class="volume-row"><span>Prospectos nuevos</span><b>${num(n)}</b></div>
+        <div class="volume-row"><span>Seguimientos</span><b>${num(Math.round(n * f))}</b></div>
+        <div class="volume-row"><span>Respuestas IA</span><b>${num(Math.round(n * a))}</b></div>
+        <div class="volume-row strong"><span>Envíos necesarios al mes</span><b>${num(Math.round(messagesNeeded))}</b></div>
+      </div>
+      <div class="meter">
+        <div class="meter-top"><span>Créditos usados</span><b>${creditLabel}</b></div>
+        <div class="meter-track"><div class="meter-fill" style="width:${Math.min(100, creditPct)}%"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-top"><span>Mensajes incluidos</span><b>${msgLabel}</b></div>
+        <div class="meter-track"><div class="meter-fill ${msgOver ? 'over' : 'within'}" style="width:${msgPct === null ? 0 : Math.min(100, msgPct)}%"></div></div>
+        <div class="meter-status ${msgOver ? 'over' : 'ok'}">${msgStatus}</div>
+      </div>
+    </div>`;
+  }
+
+  $('cards').innerHTML = cards;
+  $('volume').innerHTML = volume;
+  $('clients').textContent = num(count) + (count === 1 ? ' cliente' : ' clientes');
+  $('fBest').textContent = best.length ? `${best.sort((x,y) => y.margin - x.margin)[0].name} ${pct(best[0].margin)}` : 'n/d';
+
+  const breakParts = [];
+  for (const plan of plans) {
+    const price = val(plan.id);
+    let costs = unit
+      ? [['Primer contacto', 0], ['Seguimientos', 0], ['Respuestas IA', 0]]
+      : [['Prospección y mensajes', 0]];
+    const q = val(plan.creditId);
+    const n = Math.floor(q / debit + 1e-8);
+    let realCosts = unit
+      ? n * val('first') / 1000 + n * f * val('followcost') / 1000 + n * a * val('replycost') / 1000
+      : n * val('cost') / 1000;
+    realCosts += price * fee + (plan.id === 'g' ? val('ip') : 0) + val(plan.extraId);
+    const profit = price - realCosts;
+    if (profit > 0 && val('fixed') >= 0) {
+      const need = val('fixed') > 0 ? Math.ceil(val('fixed') / profit) : 0;
+      breakParts.push(`${num(need)} ${plan.name}`);
+    }
+  }
+  $('fBreak').textContent = breakParts.length ? breakParts.join(' o ') : 'Sin equilibrio';
+
+  const result = contribution - val('fixed');
+  const fixed = val('fixed');
+  let balance = '';
+  if (!count) {
+    balance += `<div class="business"><div class="business-item"><span>Facturación</span><b>${money(sales)}</b></div><div class="business-item"><span>Costos totales</span><b>${money(sales - result)}</b></div><div class="business-item"><span>Resultado estimado</span><b class="${result < 0 ? 'loss' : 'gain'}">${money(result)}</b></div></div>`;
+    balance += `<div class="result-lines">${line('Costos de atender clientes', money(sales - contribution))}${line('Gastos fijos', money(fixed))}${line('Margen después de gastos fijos', 'n/d', 'strong')}</div>`;
+    balance += `<div class="empty-box"><h3>Todavía no cargaste clientes</h3><p>Con los márgenes actuales, estos son los clientes que cubren los gastos fijos del negocio. Ingresá cuántos clientes tenés en «Clientes y gastos del negocio» para ver el resultado mensual.</p><div class="breakeven"><span><b>${breakParts.length ? breakParts[0] : 'n/d'}</b> para cubrir fijos</span>${breakParts[1] ? `<span><b>${breakParts[1]}</b> para cubrir fijos</span>` : ''}</div></div>`;
+  } else {
+    balance += `<div class="business"><div class="business-item"><span>Facturación</span><b>${money(sales)}</b></div><div class="business-item"><span>Costos totales</span><b>${money(sales - result)}</b></div><div class="business-item"><span>Resultado estimado</span><b class="${result < 0 ? 'loss' : 'gain'}">${money(result)}</b></div></div>`;
+    balance += `<div class="result-lines">${line('Costos de atender clientes', money(sales - contribution))}${line('Gastos fijos', money(fixed))}${line('Margen después de gastos fijos', sales ? pct(result / sales) : 'n/d', 'strong')}</div>`;
+  }
+  if (incomplete) balance += '<p class="partial">Estimación parcial: hay etapas activas con costo cero.</p>';
+  $('balance').innerHTML = balance;
+
+  $('link').hidden = true;
+  $('share').textContent = 'Copiar escenario';
+}
+
+$('edit').addEventListener('click', () => {
+  $('settings').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('s').focus({ preventScroll: true });
+});
+$('reset').addEventListener('click', reset);
+for (const id of fields) {
+  $(id).addEventListener('input', () => {
+    const el = $(id);
+    if (+el.value > +el.max) el.value = el.max;
+    if (+el.value < 0) el.value = 0;
+    draw();
+    setStatus('Cambios sin copiar');
+  });
+}
+$('unit').addEventListener('click', () => { unit = true; draw(); setStatus('Cambios sin copiar'); });
+$('flat').addEventListener('click', () => { unit = false; draw(); setStatus('Cambios sin copiar'); });
+$('share').addEventListener('click', async () => {
+  const url = location.href.split('#')[0] + '#' + [...fields.map(val), +unit].join(',');
+  try {
+    await navigator.clipboard.writeText(url);
+    $('share').textContent = 'Enlace copiado';
+    setStatus('Escenario copiado');
+  } catch {
+    $('link').hidden = false;
+    $('link').value = url;
+    $('link').select();
+    $('share').textContent = 'Enlace listo';
+  }
+});
 reset();
 </script>
 </body>

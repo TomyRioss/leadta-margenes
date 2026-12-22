@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leadta · Márgenes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ash-950:#171918;--ash-900:#202320;--ash-800:#303430;--ash-700:#4c514c;--ash-600:#666d66;
+  --ash-500:#808780;--ash-400:#a2a8a0;--ash-300:#c2c7c0;--ash-200:#d8dcd6;--ash-150:#e2e5e0;
+  --ash-100:#eaede8;--ash-50:#f1f3ef;--lime:#c9e94f;--lime-dark:#abc934;--paper:#fafbf8;
+  --ink:#202320;--muted:#676e67;--line:#d9ddd7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ash-100);color:var(--ink);font:16px/1.42 "Geist","Geist Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav,main{max-width:1220px;margin:auto;padding:0 24px}
+nav,.row,.entry{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:72px}
+nav b{font-size:21px;letter-spacing:-.8px}
+nav b:before{content:"Lt.";display:inline-block;padding:1px 9px;background:var(--lime);color:var(--ash-950);border-radius:9px;margin-right:10px;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{font-size:14px;font-weight:600;border:1px solid var(--line);padding:10px 14px;background:var(--paper);border-radius:9px;cursor:pointer}
+button:hover{filter:brightness(.97)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lime-dark);outline-offset:2px}
+nav button{background:var(--ash-950);border:none;color:var(--lime)}
+nav button:hover{background:var(--ash-800);filter:none}
+main{padding-bottom:50px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px}
+h2{font-size:20px;letter-spacing:-.5px}
+h3{font-size:16px}
+p,small,summary,label{font-size:14px}
+p,small{color:var(--muted)}
+small{display:block}
+.intro{margin:28px 0 20px}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.panel,article{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:21px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stack{display:grid;gap:16px;min-width:0}
+.entry{margin-top:12px}
+input[type=number]{min-width:0;width:100%;border:1px solid var(--ash-200);background:#fff;padding:9px;border-radius:8px;font-weight:600;font-size:16px}
+.entry input{width:94px;flex-shrink:0;text-align:right}
+input:invalid{border-color:#b42335}
+input[type=range]{width:100%;accent-color:var(--ash-950)}
+summary{cursor:pointer;font-weight:650}
+details{border-top:1px solid var(--ash-150);padding-top:15px;margin-top:17px}
+.choice{display:flex;gap:4px;background:var(--ash-150);padding:4px;border-radius:11px;margin:12px 0}
+.choice button{flex:1;background:transparent;border:none;padding:8px 3px;color:var(--ash-700)}
+.choice button.active{background:var(--paper);color:var(--ash-950);box-shadow:0 1px 5px #1719181a}
+.tag{color:var(--ash-950);background:#e6f0c4;border:1px solid #d8e6ad;border-radius:7px;padding:4px 9px;font-size:13px;font-weight:600}
+.hero{border-radius:12px;padding:16px;margin:15px 0;background:#eaf3d2;color:var(--ash-950);border:1px solid #dbe7b9}
+.negative{background:#fbe9eb;color:#8f1c2d;border-color:#f2c7cd}
+.hero b{font-size:clamp(26px,2.5vw,36px);letter-spacing:-1px}
+.hero span{font-weight:700;font-size:19px}
+.hero small{color:inherit}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:10px 0}
+.line b{white-space:nowrap}
+.total{border-top:1px solid var(--ash-150);padding-top:12px;font-weight:650}
+.bar{display:flex;height:14px;border-radius:6px;overflow:hidden;background:var(--ash-150);margin:12px 0}
+.bar i{display:block}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.note{font-size:14px;background:var(--ash-50);color:var(--ash-700);padding:13px 15px;border-radius:10px;border:1px solid var(--ash-150)}
+.muted{color:var(--muted);font-size:14px}
+.top{margin:16px 0 6px}
+.tight{gap:10px;margin-top:10px}
+.tight input{margin-top:5px}
+.business{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:15px}
+.business b{font-size:22px;letter-spacing:-.6px}
+.loss{color:#9c2434}
+.gain{color:#3e6310}
+.switch{display:flex;gap:7px;align-items:center;margin:12px 0}
+.switch input{width:18px;height:18px;accent-color:var(--ash-950)}
+#link{width:100%;padding:10px}
+#status{color:var(--muted);font-size:14px}
+.result{min-width:0}
+aside p{margin-top:10px}
+output{font-weight:700;color:var(--ash-800)}
+#help{margin:12px 0 0}
+.sources{margin-top:18px;padding-top:14px;border-top:1px solid var(--ash-150);font-size:13px;color:var(--muted)}
+.sources strong{color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:1020px){.layout{grid-template-columns:1fr}aside{order:2}.result{order:1}.intro{flex-wrap:wrap}.panel,article{padding:17px}}
+@media(max-width:690px){.pair:not(.tight),.business{grid-template-columns:1fr}nav,main{padding-left:14px;padding-right:14px}nav b{font-size:17px}nav button{padding:9px;font-size:13px}.intro{margin:18px 0}#status{display:none}.hero b{font-size:30px}.business{gap:9px}.business div{display:flex;align-items:center;justify-content:space-between}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav><b>Leadta</b><span id="status" role="status"></span><button id="share">Copiar escenario</button></nav></header>
+<main>
+<input hidden id="link" readonly aria-label="Enlace del escenario">
+<div class="row intro">
+  <div><h1>Margen por plan</h1><p id="caption"></p></div>
+  <div class="row"><button id="edit">Editar supuestos</button><button id="reset">Restablecer valores</button></div>
+</div>
+<div class="layout">
+  <aside class="panel" id="settings">
+    <h2>Supuestos del cálculo</h2>
+    <h3 class="top">Precio mensual en USD</h3><div id="price" class="pair tight"></div>
+    <h3 class="top">Costo por contacto</h3>
+    <div class="choice"><button id="flat">Conjunto</button><button id="unit">Por etapa</button></div>
+    <div id="bundle"></div><div id="stages" hidden></div><p id="help"></p><div id="extras"></div>
+    <details open><summary>Actividad comercial</summary><div id="activity"></div><p>Un seguimiento cada 7 días. La secuencia termina cuando el prospecto responde o pide la baja.</p></details>
+    <details><summary>Más costos por cliente al mes</summary><div id="other"></div><p>Agregá acá Leadtita, soporte o cargos de canal que todavía no estén incluidos.</p></details>
+    <details open><summary>Clientes y gastos del negocio</summary><div id="company"></div></details>
+    <p class="sources"><strong>Datos cargados:</strong> precios y créditos publicados en leadta.app/pricing al 22/12/2026; gasto fijo inicial de Planes &amp; Costos Leadta; costo de IA con OpenRouter del 14 al 23/11; primer contacto y comisión de la propuesta de costos. Todo es editable.</p>
+  </aside>
+  <div class="stack result">
+    <div class="panel">
+      <h2>Créditos mensuales por cliente</h2>
+      <p>Gmail y WhatsApp comparten el saldo del plan. Leadta no aplica un tope diario en esta simulación.</p>
+      <div id="credits" class="pair tight"></div>
+      <details><summary>Créditos que consume cada acción</summary><div id="charges"></div><p>El valor cero incluye la acción sin descontar créditos adicionales. El costo operativo se calcula por separado.</p></details>
+      <p id="mode" class="note top"></p>
+    </div>
+    <div class="pair" id="cards" aria-live="polite"></div>
+    <section class="panel">
+      <div class="row"><h2>Resultado mensual del negocio</h2><span id="clients" class="tag"></span></div>
+      <div id="balance"></div>
+    </section>
+    <section class="panel">
+      <h2>¿Cuántos mensajes requiere cada plan?</h2>
+      <div id="volume"></div>
+      <p>Proyección a 30 días con campañas en marcha. Los límites propios de los proveedores siguen vigentes. WhatsApp requiere autorización del destinatario.</p>
+    </section>
+    <p>Los márgenes son estimaciones antes de impuestos. Los costos que no cargues quedan fuera del cálculo. El enlace copiado incluye los valores del escenario. Compartilo solo con quien deba verlos.</p>
+  </div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'USD',currencyDisplay:'narrowSymbol',minimumFractionDigits:2}).format(n),num=n=>n.toLocaleString('es-AR',{maximumFractionDigits:3}),pct=n=>num(Math.round(n*1000)/10)+'%',val=id=>Math.max(0,+$(id).value||0);
+const fields=[];
+// Orden: s,g,cost,first,fee,ip,fixed,rate,follow,reply,before,followcost,replycost,os,og,ns,ng,cs,cg,ci,cf,cr,unit
+const demo=[15,50,7.17,1.5,6,4,186.67,20,4,10,0,1.09,1.09,0,0,0,0,350,1750,2,0,0,1];
+const parts=location.hash.slice(1).split(',').map(Number),shared=(parts.length===demo.length||parts.length===19)&&parts.every(n=>Number.isFinite(n)&&n>=0&&n<=1e8);
+const base=shared?(parts.length===19?[...parts.slice(0,17),...demo.slice(17,22),parts[17]]:parts):demo;
+function field(group,id,label,compact=false,max=1e8,step='any',range=false){
+  let i=fields.push(id)-1;
+  $(group).insertAdjacentHTML('beforeend','<label class="'+(compact?'':'entry')+'" for="'+id+'">'+label+(range?'<output id="o'+id+'"></output>':'')+(range?'</label>':'')+'<input type="'+(range?'range':'number')+'" id="'+id+'" min="0" max="'+max+'" step="'+step+'" value="'+base[i]+'">'+(range?'':'</label>'));
+}
+field('price','s','Starter',true);field('price','g','Growth',true);
+field('bundle','cost','USD por 1.000 contactos');
+field('stages','first','USD por 1.000 iniciales');
+field('extras','fee','Comisión de cobro (%)',false,100);
+field('extras','ip','IP de Growth (USD)');
+field('company','fixed','Gastos fijos (USD)');
+field('activity','rate','Prospectos que responden',false,100,1,true);
+field('activity','follow','Seguimientos máximos',false,4,1,true);
+field('activity','reply','Respuestas de IA por charla',false,30,1,true);
+field('activity','before','Seguimientos previos a la respuesta (promedio)',false,4,.5,true);
+field('stages','followcost','USD por 1.000 seguimientos');field('stages','replycost','USD por 1.000 respuestas IA');
+field('other','os','Starter (USD)');field('other','og','Growth (USD)');
+field('company','ns','Clientes Starter',false,1000000,1);field('company','ng','Clientes Growth',false,1000000,1);
+field('credits','cs','Starter',true,1e8,1);field('credits','cg','Growth',true,1e8,1);
+field('charges','ci','Contacto con mensaje inicial');field('charges','cf','Cada seguimiento');field('charges','cr','Cada respuesta IA');
+$('ci').min=0.01;
+let unit;
+function reset(){fields.forEach((k,i)=>{$(k).max=k==='before'?4:$(k).max;$(k).value=base[i]});unit=!!base[22];draw()}
+function line(k,v,c=''){return '<div class="line '+c+'"><span>'+k+'</span><b>'+v+'</b></div>'}
+function draw(){
+  $('before').max=val('follow');for(let k of ['rate','follow','reply','before'])$('o'+k).textContent=num(val(k))+(k==='rate'?'%':'');
+  for(let [id,active] of [['flat',!unit],['unit',unit]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',active)}
+  $('bundle').hidden=unit;$('stages').hidden=!unit;
+  $('caption').textContent=(shared?'Escenario compartido':'Datos cargados')+' · USD por cliente al mes';
+  $('link').hidden=true;$('status').textContent='';$('share').textContent='Copiar escenario';
+  const r=val('rate')/100,f=val('follow')*(1-r)+r*val('before'),a=val('reply')*r,m=1+f+a,fee=val('fee')/100;
+  const incomplete=unit&&((f>0&&!val('followcost'))||(a>0&&!val('replycost')));
+  $('help').textContent=unit?'El inicial incluye extracción, análisis y envío. Un costo en cero queda fuera del cálculo.':'Incluye el primer mensaje, seguimientos y respuestas. Es un presupuesto fijo por contacto. El costo por contacto se mantiene aunque cambie la cantidad de mensajes.';
+  const debit=val('ci')+f*val('cf')+a*val('cr');
+  if(val('ci')<0.01){$('mode').textContent='Ingresá al menos 0,01 créditos por contacto inicial.';for(let k of ['cards','balance','volume','clients'])$(k).textContent='';return}
+  $('mode').innerHTML='Cada prospecto consume en promedio <b>'+num(debit)+' créditos</b> y genera <b>'+num(m)+' mensajes</b>.'+(incomplete?'<br><strong class="loss">Cálculo parcial. Hay etapas activas con costo cero.</strong>':'');
+  let sales=0,contribution=0,count=0,cards='',volume='';
+  for(let [id,name,accounts] of [['s','Starter',1],['g','Growth',5]]){
+    let q=val('c'+id),n=Math.floor(q/debit+1e-8),price=val(id),ip=id==='g'?val('ip'):0,extra=val('o'+id),customers=Math.floor(val('n'+id));
+    let costs=unit?[['Primer contacto',n*val('first')/1000],['Seguimientos',n*f*val('followcost')/1000],['Respuestas IA',n*a*val('replycost')/1000]]:[['Prospección y mensajes',n*val('cost')/1000]];
+    costs.push(['Comisión de cobro',price*fee]);if(id==='g')costs.push(['IP residencial',ip]);if(extra)costs.push(['Otros costos',extra]);
+    let total=costs.reduce((s,c)=>s+c[1],0),profit=price-total,negative=profit<0,colors=['#202320','#666d66','#808780','#abc934','#c9e94f','#4c514c'];
+    sales+=price*customers;contribution+=profit*customers;count+=customers;
+    cards+='<article><div class="row"><h2>'+name+'</h2><span class="tag">'+num(n)+' prospectos</span></div><div class="hero '+(negative?'negative':'')+'"><small>'+(negative?'Perdés por cliente':'Te queda por cliente')+'</small><div class="row"><b>'+money(profit)+'</b><span>'+(price?pct(profit/price):'—')+'</span></div><small>Antes de gastos fijos'+(incomplete?' · Parcial':'')+'</small></div>'+line('Precio del plan',money(price))+line('Costo por cliente',money(total),'total')+'<div class="bar">'+costs.map((c,i)=>'<i style="width:'+(total?c[1]*100/total:0)+'%;background:'+colors[i]+'"></i>').join('')+'</div>'+costs.map(([k,v],i)=>line('<i class="key" style="background:'+colors[i]+'"></i>'+k,money(v))).join('')+line('Precio para cubrir costos',fee<1?money(Math.ceil(((total-price*fee)/(1-fee))*100-1e-7)/100):'—','total')+'<small>Sin repartir los gastos fijos del negocio.</small></article>';
+    volume+='<div class="top"><h3>'+name+' · '+accounts+' Gmail + '+accounts+' WhatsApp</h3>'+line('Prospectos nuevos',num(n))+line('Seguimientos',num(Math.round(n*f)))+line('Respuestas IA',num(Math.round(n*a)))+line('Envíos necesarios al mes',num(Math.round(n*m)),'total')+'<div class="bar"><i style="background:#202320;width:'+100/m+'%"></i><i style="background:#808780;width:'+100*f/m+'%"></i><i style="background:#abc934;width:'+100*a/m+'%"></i></div>'+line('Créditos utilizados',num(n*debit)+' de '+num(q))+'</div>'
+  }
+  $('cards').innerHTML=cards;$('volume').innerHTML=volume;$('clients').textContent=num(count)+' clientes';
+  let result=contribution-val('fixed');
+  $('balance').innerHTML='<div class="business"><div><small>Facturación</small><b>'+money(sales)+'</b></div><div><small>Costos totales</small><b>'+money(sales-result)+'</b></div><div><small>Resultado estimado</small><b class="'+(result<0?'loss':'gain')+'">'+money(result)+'</b></div></div>'+line('Costos de atender clientes',money(sales-contribution))+line('Gastos fijos',money(val('fixed')))+line('Margen después de gastos fijos',sales?pct(result/sales):'—','total')+(!count?'<p class="note">Ingresá la cantidad de clientes de cada plan en «Clientes y gastos del negocio». Con cero clientes solo se descuentan los gastos fijos.</p>':'')+(incomplete?'<p class="loss">Estimación parcial por costos sin cargar.</p>':'')
+}
+$('edit').onclick=()=>{$('settings').scrollIntoView({block:'start'});$('s').focus({preventScroll:true})};
+$('reset').onclick=reset;
+for(let id of fields)$(id).oninput=()=>{let el=$(id);if(+el.value>+el.max)el.value=el.max;if(+el.value<0)el.value=0;draw()};
+$('unit').onclick=()=>{unit=true;draw()};$('flat').onclick=()=>{unit=false;draw()};
+$('share').onclick=async()=>{let url=location.href.split('#')[0]+'#'+[...fields.map(val),+unit].join(',');try{await navigator.clipboard.writeText(url);$('share').textContent='Enlace copiado'}catch{$('link').hidden=false;$('link').value=url;$('link').select()}};
+reset();
+</script>
+</body>
+</html>
